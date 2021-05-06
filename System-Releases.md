@@ -30,7 +30,7 @@ svn add *$(pds4_version}*
 
 ```html
 <FilesMatch "^PDS4_PDS_.*1G00\..*$">
-    Require ip <subnet_1>/16 <subnet_2>/16 <subnet_3>/16
+    Require ip subnet.1.he.re/16 subnet.2.he.re/16 subnet.3.he.re/16
 </FilesMatch>
 ```
 
