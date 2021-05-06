@@ -1,54 +1,66 @@
 ## Prep for I&T
 
-### PDS4 Information Model
-#### Release PDS4 IM to DEVELOP directories
+### 1. Build PDS4 Information Model
 **Responsible Party:** @jshughes
-(TO BE REVIEWED AND UPDATED BY Steve)
 
-1. Generate IM (procedure TBD)
-2. On I&T machine, copy to develop directory at `$HTDOCS_HOME/datastandards/schema/develop/pds/`
-3. Add and commit to Subversion.
+TBD procedure from @jshughes
+
+### 2. Stage IM for I&T
+**Responsible Party:** @c-suh
+
+1. On I&T machine, copy IM to develop directory at `$HTDOCS_HOME/datastandards/schema/develop/pds/`
+
+2. Add and commit to Subversion.
+
 ```bash
-ssh pds@pds-gamma
+# HTDOCS_HOME is set in .bash_profile
+ssh pds@MY_MACHINE
+
+# set pds4_version for easy use across command through rest of procedure
+pds4_version=1G00
+
+# example for 1G00 release
 cd $HTDOCS_HOME/datastandards/schema/develop/pds/
-svn add *1G00*
-svn commit -m "my message here"
+svn add *$(pds4_version}*
 ```
 
-4. Go to production machines and update from Subversion with IM.
-```bash
-cd $HTDOCS_HOME/datastandards/schema/develop/pds/
-svn update .
-```
+3. Next we need to restrict access to the released LDDs to internal JPL only. Still logged in as `pds` user, open the following file: `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess`
 
-#### Add security protections to new RELEASE directory to prevent public access
-**Responsible Party:** @csuh
-1. As `pds` user on I&T machine, update `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess` to restrict access to internal use. For example, to restrict access to a staged version of 1G00 of the IM
+4. Uncomment out the `FilesMatch` block, and replace the previous IM version with the latest. For example, to restrict access to a staged version of 1G00 of the IM:
 
-```
+```html
 <FilesMatch "^PDS4_PDS_.*1G00\..*$">
     Require ip <subnet_1>/16 <subnet_2>/16 <subnet_3>/16
 </FilesMatch>
 ```
 
-2. Copy the staged IM from develop to the staged release directory. For example, for build 1G00 of the IM:
+5. Copy the staged IM from develop to the staged release directory. For example, for build 1G00 of the IM:
 ```bash
-rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*1G00* $HTDOCS_HOME/datastandards/schema/released/pds/v1/
+rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$(pds4_version}* $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 ```
 
-3. Commit updates to `.htaccess` and `*1G00*` to Subversion.
+6. Add and commit updates to Subversion. (replace IM version as appropriate)
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
-svn add *1G00* .htaccess
-svn commit -m "stage PDS4 1G00 dictionaries for I&T"
+svn add *$(pds4_version}* .htaccess
+svn commit -m "stage PDS4 $(pds4_version} dictionaries for I&T"
 ```
 
-4. Go to production machines and perform svn update:
+7. Spot check that all the permissions are set properly:
+* Should work anywhere on the web: https://pds-gamma.jpl.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
+* Should work INSIDE JPLNet ONLY: https://pds-gamma.jpl.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
 
+8. Go to production machines and update from Subversion with IM.
 ```bash
-cd $HTDOC_HOME/datastandards/schema/released/pds/v1/
+cd $HTDOCS_HOME/datastandards/schema/
 svn update .
 ```
+
+9. Spot check that all the permissions are set properly:
+* Should work anywhere on the web: https://pds.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
+* Should work INSIDE JPLNet ONLY: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
+
+---
 
 ### Build Software
 **Responsible Party:** @tloubrieu-jpl
@@ -102,6 +114,10 @@ svn commit -m "release PDS4 1G00 dictionaries for public use"
 4. Go to production machines and perform svn update:
 
 ```bash
-cd $HTDOC_HOME/datastandards/schema/released/pds/v1/
+cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 svn update .
 ```
+
+5. Spot check that all the permissions are set properly:
+* Should work anywhere on the web: https://pds.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
+* Should work INSIDE JPLNet ONLY: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
