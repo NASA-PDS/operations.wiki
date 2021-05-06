@@ -2,8 +2,9 @@
 
 ### PDS4 Information Model
 #### Release PDS4 IM to DEVELOP directories
-**Responsible Party:** S. Hughes
+**Responsible Party:** @jshughes
 (TO BE REVIEWED AND UPDATED BY Steve)
+
 1. Generate IM (procedure TBD)
 2. On I&T machine, copy to develop directory at `$HTDOCS_HOME/datastandards/schema/develop/pds/`
 3. Add and commit to Subversion.
@@ -21,7 +22,7 @@ svn update .
 ```
 
 #### Add security protections to new RELEASE directory to prevent public access
-
+**Responsible Party:** @csuh
 1. As `pds` user on I&T machine, update `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess` to restrict access to internal use. For example, to restrict access to a staged version of 1G00 of the IM
 
 ```
@@ -50,6 +51,7 @@ svn update .
 ```
 
 ### Build Software
+**Responsible Party:** @tloubrieu-jpl
 
 #### Tools Requiring Pre-Build
 
@@ -73,11 +75,12 @@ pre-build.sh <new-pds4-jparser-version>
 3. Generate RDD (Build Summary)
 
 #### Builds Apps
-
+TBD
 
 ## Prep for Public Release
 
 ### Remove security from PDS4 IM directory
+**Responsible Party:** @csuh
 
 1. As `pds` user on I&T machine, update `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess` to no longer restrict access to internal use. For example, to remove the restricted access to a staged version of 1G00 of the IM, you can just comment this out:
 
