@@ -113,12 +113,12 @@ rsync -av /tmp/ldd-release/dd-summary.shtml $HTDOCS_HOME/datastandards/schema/re
 
 7. Update the [All Versions page](https://pds-gamma.jpl.nasa.gov/datastandards/dictionaries/index-versions.shtml) to include the new IM version.
    * Open `$HTDOCS_HOME/datastandards/schema/released/index-versions.shtml` with your favorite text editor
-   * Change add another section at  the top for the version of the IM with a link to the new web page
+   * Add another section at the top for the version of the IM with a link to the new web page
 
 8. Commit all to subversion.
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released
-svn add .
+svn add --force ./*
 svn commit -m "release discipline LDDs for PDS4 v${VERSION}"
 ```
 
