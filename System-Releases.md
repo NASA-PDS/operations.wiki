@@ -89,7 +89,7 @@ pre-build.sh <new-pds4-jparser-version>
 #### Builds Apps
 TBD
 
-## Prep for Public Release
+## Stage Release
 
 ### Remove security from PDS4 IM directory
 **Responsible Party:** @csuh
