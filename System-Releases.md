@@ -110,12 +110,14 @@ cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 svn commit .htaccess -m "release PDS4 1G00 dictionaries for public use"
 ```
 
-4. Once all other release staging activities have completed, go to production machines and perform svn update:
+4. Spot check permissions worked on pds-gamma and verify the schema is available outside of JPLNet, e.g. https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd (replace with current IM version)
+
+5. Once all other release staging activities have completed, go to production machines and perform svn update:
 
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/
 svn update .
 ```
 
-5. Spot check that all the permissions are set properly:
+6. Spot check that all the permissions are set properly:
 * Check available outside of JPLNet: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
