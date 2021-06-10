@@ -42,8 +42,8 @@ rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$(pds4_version}* $HTDOC
 6. Add and commit updates to Subversion. (replace IM version as appropriate)
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
-svn add *$(pds4_version}* .htaccess
-svn commit -m "stage PDS4 $(pds4_version} dictionaries for I&T"
+svn add *$(pds4_version}*
+svn commit . -m "stage PDS4 $(pds4_version} dictionaries for I&T"
 ```
 
 7. Spot check that all the permissions are set properly:
@@ -107,14 +107,13 @@ TBD
 3. Commit updates to `.htaccess` to Subversion.
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
-svn add .htaccess
-svn commit -m "release PDS4 1G00 dictionaries for public use"
+svn commit .htaccess -m "release PDS4 1G00 dictionaries for public use"
 ```
 
-4. Go to production machines and perform svn update:
+4. Once all other release staging activities have completed, go to production machines and perform svn update:
 
 ```bash
-cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
+cd $HTDOCS_HOME/datastandards/schema/released/
 svn update .
 ```
 
