@@ -7,7 +7,7 @@
     + [Verify LDDTool and Ops Config](#verify-lddtool-and-ops-config-1)
     + [Execute script to prep web pages and download all released schemas](#execute-script-to-prep-web-pages-and-download-all-released-schemas)
   * [After Release](#after-release)
-    + [Update [LDD Template CI config](#update-ldd-template-ci-config)
+    + [Update LDD Template CI config](#update-ldd-template-ci-config)
 - [Off-nominal dLDD Release](#off-nominal-dldd-release)
 
 # Nominal dLDD Release with PDS4 Information Model
@@ -47,7 +47,7 @@ git commit -m "Prep LDD CI/CD for IM Release"
 ```
 
 ### Execute script to update repos
-1. Login to pds-gamma as the pds4 user
+1. Login to I&T machine as the pds4 user
 
 2. Source the virtual environment
 ```bash 
@@ -72,14 +72,14 @@ Unfortunately, the output is not great to monitor, but you should be able to go 
 
 ---
 
-## Prep dLDDs for Release
+## Stage LDD Release
 
 ### Verify LDDTool and Ops Config
 * Verify a new version of LDDTool [has been released](https://github.com/NASA-PDS/pds4-information-model/releases) with this build
 * Check that [Ops Config](https://github.com/NASA-PDS/pdsen-operations/blob/master/conf/ldds/config.yml) lists all of the dLDDs
 
 ### Execute script to prep web pages and download all released schemas
-1. Login to pds-gamma as the pds4 user
+1. Login to I&T machine as the pds4 user
 
 2. Source the virtualenv
 ```bash
@@ -97,6 +97,34 @@ git pull origin master
 cd bin/ldds
 ./ldd-corral.py --pds4_version 1.16.0.0 --token $GITHUB_TOKEN
 ```
+
+5. Log out as _pds4_ user and in as _pds_ user to rsync LDDs and web page to the website:
+```bash
+# Update version number
+VERSION=1.16.0.0
+
+rsync -av /tmp/ldd-release/pds4/* $HTDOCS_HOME/datastandards/schema/released/
+rsync -av /tmp/ldd-release/dd-summary.shtml $HTDOCS_HOME/datastandards/schema/released/index-${VERSION}.shtml
+```
+
+6. Update re-direct to go to latest version of IM:
+   * Open `$HOME/htdocs/datastandards/schema/released/index.shtml` with your favorite text editor
+   * Change the redirect line to point to the new index.shtml file created in the previous step
+
+7. Update the [All Versions page](https://pds-gamma.jpl.nasa.gov/datastandards/dictionaries/index-versions.shtml) to include the new IM version.
+
+8. Commit all to subversion.
+```bash
+cd $HTDOCS_HOME/datastandards/schema/released
+svn add .
+svn commit -m "release discipline LDDs for PDS4 v${VERSION}"
+```
+
+9. Test https://pds-gamma.jpl.nasa.gov/datastandards/dictionaries/
+
+10. Once all other release staging steps have completed, complete release by going to production machines and perform an `svn update`
+
+---
 
 ## After Release
 
