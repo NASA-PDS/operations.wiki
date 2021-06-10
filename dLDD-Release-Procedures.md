@@ -30,6 +30,7 @@ echo "::set-output name=matrix::{\"pds4_version\": $versions}"
 # Update with appropriate version as needed
 # echo "::set-output name=matrix::{\"pds4_version\": $versions, \"include\":[{\"pds4_version\":\"1.16.0.0\",\"pds4_development_release\":true}]}"
 ```
+
 Is: (comment out previous line, uncomment out example, and replace with new PDS4 Version)
 ```bash
 # Baseline: Set pds4 version to versions from file
@@ -42,31 +43,27 @@ echo "::set-output name=matrix::{\"pds4_version\": $versions, \"include\":[{\"pd
 
 * Commit changes to master (or to a branch and merge into master)
 ```bash
-$ git commit -m "Prep LDD CI/CD for IM Release"
+git commit -m "Prep LDD CI/CD for IM Release"
 ```
 
 ### Execute script to update repos
 1. Login to pds-gamma as the pds4 user
 
 2. Source the virtual environment
-```
+```bash 
 source $HOME/.virtualenvs/pdsen-ops/bin/activate
 ```
 
 3. Go pdsen-operations codebase and pull for latest changes to code (if any)
-```
+```bash 
 cd $HOME/pdsen-operations
 git pull origin master
 ```
 
 4. Execute script to deploy new versions to all repos (update version for the current release)
 ```
-$ cd bin/ldds
-$ ./prep_for_ldd_release.sh
-prep_for_ldd_release.sh <pds4_release_number>
-          * pds4_release_number - e.g. 1.15.0.0
-
-$ prep_for_ldd_release.sh 1.16.0.0
+cd bin/ldds
+prep_for_ldd_release.sh 1.16.0.0
 ```
 
 Unfortunately, the output is not great to monitor, but you should be able to go out to any of the dLDDs at https://github.com/pds-data-dictionaries/ and see pull requests being generated for each of the repos. You should also see a significant amount of email traffic for the creation of those pull requests.
@@ -85,20 +82,20 @@ Unfortunately, the output is not great to monitor, but you should be able to go 
 1. Login to pds-gamma as the pds4 user
 
 2. Source the virtualenv
-```
+```bash
 source $HOME/.virtualenvs/pdsen-ops/bin/activate
 ```
 
 3. Go pdsen-operations codebase and pull for latest changes to code (if any)
-```
+```bash
 cd $HOME/pdsen-operations
 git pull origin master
 ```
 
 4. Execute [ldd-corral.py script](https://github.com/NASA-PDS/pdsen-operations#ldd-corralpy) to pull all schemas and generate web page (update version for the current release)
 ```
-$ cd bin/ldds
-$ ldd-corral.py --pds4_version 1.16.0.0 --token $GITHUB_TOKEN
+cd bin/ldds
+./ldd-corral.py --pds4_version 1.16.0.0 --token $GITHUB_TOKEN
 ```
 
 ## After Release
