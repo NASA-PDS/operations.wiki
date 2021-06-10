@@ -118,5 +118,4 @@ svn update .
 ```
 
 5. Spot check that all the permissions are set properly:
-* Should work anywhere on the web: https://pds.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
-* Should work INSIDE JPLNet ONLY: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
+* Check available outside of JPLNet: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
