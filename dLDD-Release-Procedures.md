@@ -117,8 +117,15 @@ echo "::set-output name=matrix::{\"pds4_version\": $versions}"
 
 2. Update [pds4_versions.txt](https://github.com/pds-data-dictionaries/ldd-template/blob/master/pds4_versions.txt) by replacing the version in the file with the version to be released (e.g. 1.16.0.0).
 
-3. Update Github CI config for all repos.
+3. Cleanup open release PRs that were not merged.
+```
+TBD
+```
+
+4. Update Github CI config for all repos.
 TBD script
+
+---
 
 # Off-nominal dLDD Release
 TBD
