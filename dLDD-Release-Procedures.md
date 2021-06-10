@@ -108,10 +108,12 @@ rsync -av /tmp/ldd-release/dd-summary.shtml $HTDOCS_HOME/datastandards/schema/re
 ```
 
 6. Update re-direct to go to latest version of IM:
-   * Open `$HOME/htdocs/datastandards/schema/released/index.shtml` with your favorite text editor
+   * Open `$HTDOCS_HOME/datastandards/schema/released/index.shtml` with your favorite text editor
    * Change the redirect line to point to the new index.shtml file created in the previous step
 
 7. Update the [All Versions page](https://pds-gamma.jpl.nasa.gov/datastandards/dictionaries/index-versions.shtml) to include the new IM version.
+   * Open `$HTDOCS_HOME/datastandards/schema/released/index-versions.shtml` with your favorite text editor
+   * Change add another section at  the top for the version of the IM with a link to the new web page
 
 8. Commit all to subversion.
 ```bash
