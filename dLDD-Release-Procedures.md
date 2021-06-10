@@ -1,3 +1,15 @@
+- [Nominal dLDD Release with PDS4 Information Model](#nominal-dldd-release-with-pds4-information-model)
+  * [Prep dLDDs for Steward Review](#prep-dldds-for-steward-review)
+    + [Verify LDDTool and Ops Config](#verify-lddtool-and-ops-config)
+    + [Update [LDD Template CI config](https://github.com/pds-data-dictionaries/ldd-template/edit/master/.github/workflows/ldd-ci.yml)](#update--ldd-template-ci-config--https---githubcom-pds-data-dictionaries-ldd-template-edit-master-github-workflows-ldd-ciyml-)
+    + [Execute script to update repos](#execute-script-to-update-repos)
+  * [Prep dLDDs for Release](#prep-dldds-for-release)
+    + [Verify LDDTool and Ops Config](#verify-lddtool-and-ops-config-1)
+    + [Execute script to prep web pages and download all released schemas](#execute-script-to-prep-web-pages-and-download-all-released-schemas)
+  * [After Release](#after-release)
+    + [Update [LDD Template CI config](https://github.com/pds-data-dictionaries/ldd-template/edit/master/.github/workflows/ldd-ci.yml)](#update--ldd-template-ci-config--https---githubcom-pds-data-dictionaries-ldd-template-edit-master-github-workflows-ldd-ciyml--1)
+- [Off-nominal dLDD Release](#off-nominal-dldd-release)
+
 # Nominal dLDD Release with PDS4 Information Model
 
 ## Prep dLDDs for Steward Review
