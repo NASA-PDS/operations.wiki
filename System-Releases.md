@@ -97,11 +97,9 @@ TBD
 1. As `pds` user on I&T machine, update `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess` to no longer restrict access to internal use. For example, to remove the restricted access to a staged version of 1G00 of the IM, you can just comment this out:
 
 ```
-<!--
-<FilesMatch "^PDS4_PDS_.*1G00\..*$">
-    Require ip <subnet_1>/16 <subnet_2>/16 <subnet_3>/16
-</FilesMatch>
--->
+# <FilesMatch "^PDS4_PDS_.*1G00\..*$">
+#    Require ip <subnet_1>/16 <subnet_2>/16 <subnet_3>/16
+# </FilesMatch>
 ```
 
 3. Commit updates to `.htaccess` to Subversion.
