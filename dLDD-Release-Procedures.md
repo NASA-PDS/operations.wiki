@@ -16,10 +16,10 @@
 
 ### Verify LDDTool and Ops Config
 * Verify a new version of LDDTool [has been released](https://github.com/NASA-PDS/pds4-information-model/releases) with this build
-* Check that [Ops Config](https://github.com/NASA-PDS/pdsen-operations/blob/master/conf/ldds/config.yml) lists all of the dLDDs
+* Check that [Ops Config](https://github.com/NASA-PDS/pdsen-operations/blob/main/conf/ldds/config.yml) lists all of the dLDDs
 
-### Update [LDD Template CI config](https://github.com/pds-data-dictionaries/ldd-template/edit/master/.github/workflows/ldd-ci.yml)
-* Update [config](https://github.com/pds-data-dictionaries/ldd-template/edit/master/.github/workflows/ldd-ci.yml) to use the "development" version of the PDS4 Information Model:
+### Update [LDD Template CI config](https://github.com/pds-data-dictionaries/ldd-template/edit/main/.github/workflows/ldd-ci.yml)
+* Update [config](https://github.com/pds-data-dictionaries/ldd-template/edit/main/.github/workflows/ldd-ci.yml) to use the "development" version of the PDS4 Information Model:
 
 Was:
 ```bash
@@ -41,7 +41,7 @@ Is: (comment out previous line, uncomment out example, and replace with new PDS4
 echo "::set-output name=matrix::{\"pds4_version\": $versions, \"include\":[{\"pds4_version\":\"1.16.0.0\",\"pds4_development_release\":true}]}"
 ```
 
-* Commit changes to master (or to a branch and merge into master)
+* Commit changes to main (or to a branch and merge into main)
 ```bash
 git commit -m "Prep LDD CI/CD for IM Release"
 ```
@@ -57,7 +57,7 @@ source $HOME/.virtualenvs/pdsen-ops/bin/activate
 3. Go pdsen-operations codebase and pull for latest changes to code (if any)
 ```bash 
 cd $HOME/pdsen-operations
-git pull origin master
+git pull origin main
 ```
 
 4. Execute script to deploy new versions to all repos (update version for the current release)
@@ -76,7 +76,7 @@ Unfortunately, the output is not great to monitor, but you should be able to go 
 
 ### Verify LDDTool and Ops Config
 * Verify a new version of LDDTool [has been released](https://github.com/NASA-PDS/pds4-information-model/releases) with this build
-* Check that [Ops Config](https://github.com/NASA-PDS/pdsen-operations/blob/master/conf/ldds/config.yml) lists all of the dLDDs
+* Check that [Ops Config](https://github.com/NASA-PDS/pdsen-operations/blob/main/conf/ldds/config.yml) lists all of the dLDDs
 
 ### Execute script to prep web pages and download all released schemas
 1. Login to I&T machine as the pds4 user
@@ -89,7 +89,7 @@ source $HOME/.virtualenvs/pdsen-ops/bin/activate
 3. Go pdsen-operations codebase and pull for latest changes to code (if any)
 ```bash
 cd $HOME/pdsen-operations
-git pull origin master
+git pull origin main
 ```
 
 4. Execute [ldd-corral.py script](https://github.com/NASA-PDS/pdsen-operations#ldd-corralpy) to pull all schemas and generate web page (update version for the current release)
@@ -130,9 +130,9 @@ svn commit -m "release discipline LDDs for PDS4 v${VERSION}"
 
 ## After Release
 
-### Update [LDD Template CI config](https://github.com/pds-data-dictionaries/ldd-template/edit/master/.github/workflows/ldd-ci.yml)
+### Update [LDD Template CI config](https://github.com/pds-data-dictionaries/ldd-template/edit/main/.github/workflows/ldd-ci.yml)
 
-1. Update [config](https://github.com/pds-data-dictionaries/ldd-template/edit/master/.github/workflows/ldd-ci.yml) to use the operational version of the PDS4 Information Model (NOTE: This will fail until the PDS4 IM is made public, but that is OK for now):
+1. Update [config](https://github.com/pds-data-dictionaries/ldd-template/edit/main/.github/workflows/ldd-ci.yml) to use the operational version of the PDS4 Information Model (NOTE: This will fail until the PDS4 IM is made public, but that is OK for now):
 
 Was:
 ```bash
@@ -154,7 +154,7 @@ echo "::set-output name=matrix::{\"pds4_version\": $versions}"
 # echo "::set-output name=matrix::{\"pds4_version\": $versions, \"include\":[{\"pds4_version\":\"1.16.0.0\",\"pds4_development_release\":true}]}"
 ```
 
-2. Update [pds4_versions.txt](https://github.com/pds-data-dictionaries/ldd-template/blob/master/pds4_versions.txt) by replacing the version in the file with the version to be released (e.g. 1.16.0.0).
+2. Update [pds4_versions.txt](https://github.com/pds-data-dictionaries/ldd-template/blob/main/pds4_versions.txt) by replacing the version in the file with the version to be released (e.g. 1.16.0.0).
 
 3. Cleanup open release PRs that were not merged.
 ```
