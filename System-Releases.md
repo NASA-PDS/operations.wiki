@@ -92,7 +92,7 @@ TBD
 ## Stage Release
 
 ### Remove security from PDS4 IM directory
-**Responsible Party:** @csuh
+**Responsible Party:** @c-suh
 
 1. As `pds` user on I&T machine, update `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess` to no longer restrict access to internal use. For example, to remove the restricted access to a staged version of 1G00 of the IM, you can just comment this out:
 
