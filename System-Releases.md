@@ -44,11 +44,12 @@ svn commit $HTDOCS_HOME/datastandards/schema/develop/pds/*$pds4_version* $HTDOCS
 rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$pds4_version* $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 ```
 
-7. Add and commit updates to GitHub. (replace IM version as appropriate)
+7. Add, commit, and push updates to GitHub. (replace IM version as appropriate)
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 git add *$pds4_version*
 git commit -m "stage PDS4 $pds4_version dictionaries for I&T"
+git push
 ```
 
 8. Spot check that all the permissions are set properly:
