@@ -10,7 +10,7 @@ TBD procedure from @jshughes
 
 1. On I&T machine, copy IM to develop directory at `$HTDOCS_HOME/datastandards/schema/develop/pds/`
 
-2. Add and commit to Subversion.
+2. Add to Subversion.
 
 ```bash
 # HTDOCS_HOME is set in .bash_profile
@@ -34,23 +34,28 @@ svn add *$pds4_version*
 </FilesMatch>
 ```
 
-5. Copy the staged IM from develop to the staged release directory. For example, for build 1G00 of the IM:
+5. Commit the IM files and .htaccess to Subversion.
+```bash
+svn commit $HTDOCS_HOME/datastandards/schema/develop/pds/*$pds4_version* $HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess -m "stage PDS4 $pds4_version dictionaries for I&T"
+```
+
+6. Copy the staged IM from develop to the staged release directory. For example, for build 1G00 of the IM:
 ```bash
 rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$pds4_version* $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 ```
 
-6. Add and commit updates to Subversion. (replace IM version as appropriate)
+7. Add and commit updates to GitHub. (replace IM version as appropriate)
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 git add *$pds4_version*
 git commit -m "stage PDS4 $pds4_version dictionaries for I&T"
 ```
 
-7. Spot check that all the permissions are set properly:
+8. Spot check that all the permissions are set properly:
 * Should work anywhere on the web: https://pds-gamma.jpl.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
 * Should work INSIDE JPLNet ONLY: https://pds-gamma.jpl.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
 
-8. Go to production machines and update from Subversion with IM.
+9. Go to production machines and update from Subversion with IM.
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/
 svn update .
@@ -59,7 +64,7 @@ cd $HTDOCS_HOME/datastandards/schema/released/
 git pull origin main
 ```
 
-9. Spot check that all the permissions are set properly:
+10. Spot check that all the permissions are set properly:
 * Should work anywhere on the web: https://pds.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
 * Should work INSIDE JPLNet ONLY: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
 
