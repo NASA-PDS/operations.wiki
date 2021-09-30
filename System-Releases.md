@@ -21,7 +21,7 @@ pds4_version=1G00
 
 # example for 1G00 release
 cd $HTDOCS_HOME/datastandards/schema/develop/pds/
-svn add *$(pds4_version}*
+svn add *$pds4_version*
 ```
 
 3. Next we need to restrict access to the released LDDs to internal JPL only. Still logged in as `pds` user, open the following file: `$HTDOCS_HOME/datastandards/schema/released/pds/v1/.htaccess`
@@ -36,14 +36,14 @@ svn add *$(pds4_version}*
 
 5. Copy the staged IM from develop to the staged release directory. For example, for build 1G00 of the IM:
 ```bash
-rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$(pds4_version}* $HTDOCS_HOME/datastandards/schema/released/pds/v1/
+rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$pds4_version* $HTDOCS_HOME/datastandards/schema/released/pds/v1/
 ```
 
 6. Add and commit updates to Subversion. (replace IM version as appropriate)
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
-svn add *$(pds4_version}*
-svn commit . -m "stage PDS4 $(pds4_version} dictionaries for I&T"
+svn add *$pds4_version*
+svn commit . -m "stage PDS4 $pds4_version dictionaries for I&T"
 ```
 
 7. Spot check that all the permissions are set properly:
