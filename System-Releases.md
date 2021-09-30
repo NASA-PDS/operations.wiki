@@ -53,8 +53,8 @@ git push
 ```
 
 8. Spot check that all the permissions are set properly:
-* Should work anywhere on the web: https://pds-gamma.jpl.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
-* Should work INSIDE JPLNet ONLY: https://pds-gamma.jpl.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
+* Should work anywhere on the web: https://pds-gamma.jpl.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_<IM_version>.xsd
+* Should work INSIDE JPLNet ONLY: https://pds-gamma.jpl.nasa.gov/pds4/pds/v1/PDS4_PDS_<IM_version>.xsd
 
 9. Go to production machines and update from Subversion with IM.
 ```bash
@@ -66,8 +66,8 @@ git pull origin main
 ```
 
 10. Spot check that all the permissions are set properly:
-* Should work anywhere on the web: https://pds.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_1G00.xsd
-* Should work INSIDE JPLNet ONLY: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_1G00.xsd
+* Should work anywhere on the web: https://pds.nasa.gov/datastandards/schema/develop/pds/PDS4_PDS_<IM_version>.xsd
+* Should work INSIDE JPLNet ONLY: https://pds.nasa.gov/pds4/pds/v1/PDS4_PDS_<IM_version>.xsd
 
 ---
 
