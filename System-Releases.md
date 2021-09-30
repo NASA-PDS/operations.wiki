@@ -42,8 +42,8 @@ rsync -av $HTDOCS_HOME/datastandards/schema/develop/pds/*$pds4_version* $HTDOCS_
 6. Add and commit updates to Subversion. (replace IM version as appropriate)
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/released/pds/v1/
-svn add *$pds4_version*
-svn commit . -m "stage PDS4 $pds4_version dictionaries for I&T"
+git add *$pds4_version*
+git commit -m "stage PDS4 $pds4_version dictionaries for I&T"
 ```
 
 7. Spot check that all the permissions are set properly:
@@ -54,6 +54,9 @@ svn commit . -m "stage PDS4 $pds4_version dictionaries for I&T"
 ```bash
 cd $HTDOCS_HOME/datastandards/schema/
 svn update .
+
+cd $HTDOCS_HOME/datastandards/schema/released/
+git pull origin main
 ```
 
 9. Spot check that all the permissions are set properly:
